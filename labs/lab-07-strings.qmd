@@ -1,5 +1,5 @@
 ---
-title: "Lab 08 - Working with Strings"
+title: "Lab 07 - Working with Strings"
 subtitle: "Babynames"
 format:
   html:
