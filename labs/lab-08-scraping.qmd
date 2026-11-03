@@ -21,6 +21,12 @@ callout-icon: false
 
 In this lab, you will use `rvest` functions to scrape data from the internet, and employ data visualization best practices to communicate insights. Several of the web-scraping steps will be done together in class. 
 
+::: callout-important
+
+Note: your web scraping code should go in a separate R script (.R). You should write the scraped data to cvs or .rds files and read those files into your .qmd document.
+
+:::
+
 ## Learning goals
 
 By the end of this lab, you should be able to:
@@ -86,3 +92,8 @@ knitr::include_graphics("./img/olympics.png")
 
 :::
 
+::: {.callout-important}
+
+You should submit BOTH your rendered html AND the .R script with your web scraping code.
+
+:::
