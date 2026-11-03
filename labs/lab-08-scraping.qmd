@@ -1,5 +1,5 @@
 ---
-title: "Lab 09 - Web Scraping & Data Communication"
+title: "Lab 08 - Web Scraping & Data Communication"
 format:
   html:
     css: styles.css
@@ -67,13 +67,6 @@ Repeat the steps in Exercise 1 for the Pennsylvania System of School Assessment 
 ::: callout-note
 ### Exercise 4
 
-Repeat the steps in Exercise 1 for the Villanova Reddit data. 
-
-:::
-
-::: callout-note
-### Exercise 5
-
 + Scrape the [100m Olympic record progression tables](https://en.wikipedia.org/wiki/100_metres_at_the_Olympics) and create the following plot. 
 + Make additional adjustments to make the plot presentation-ready
 
@@ -85,7 +78,7 @@ knitr::include_graphics("./img/olympics.png")
 :::
 
 ::: callout-note
-### Exercise 6
+### Exercise 5
 
 + Choose one additional website to scrape data from and provide a presentation-ready visualization that demonstrates insight gleaned from the data. 
 + You are encouraged to choose a topic you are personally interested in. Wikipedia pages often have tables to scrape, or Googling "top 25/50/100 _______" will often return websites that have rankings displayed in tables. 

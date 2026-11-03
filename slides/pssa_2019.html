@@ -48,7 +48,8 @@
 
     
     
-        <script defer="defer" type="text/javascript" src="/.rum/@adobe/helix-rum-js@%5E2/dist/rum-standalone.js"></script>
+        <meta name="content-page-ref" content="uDsIIED9H1RGVBUYGb-i2iUs8UCRU7sJwuwJJQJ9Yu-fmOYjWKFUPckU94P5X9rELaDm6xruWJu_pW1asypufX-6reKf6ve2NUAIDB0IgU-ln35HU2R-dqBgypc3rheTCEr7PPJW3YeU9IjZ7gVokA"/>
+<script defer="defer" type="text/javascript" src="/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js"></script>
 <link rel="canonical" href="https://www.pa.gov/agencies/education/data-and-reporting/assessment-reporting"/>
     
 
@@ -64,12 +65,6 @@
 
 
 
-    
-        <script src="https://appsca.pwp.pa.gov"></script>
-    
-
-
-
 
     <script async crossorigin="anonymous" src="https://assets.adobedtm.com/f86da0763cf0/5b0df319fe32/launch-65d09947fa92.min.js"></script>
 
@@ -80,7 +75,7 @@
 
 
     
-    <link rel="stylesheet" href="/etc.clientlibs/copapwp-adaptive-form-components/clientlibs/fd/af-clientlibs/core-forms-components-runtime-all.lc-abbf7788da73f3a173e7460933cde560-lc.min.css" type="text/css">
+    <link rel="stylesheet" href="/etc.clientlibs/copapwp-adaptive-form-components/clientlibs/fd/af-clientlibs/core-forms-components-runtime-all.lc-486ec2dd29d04535222647db97e83331-lc.min.css" type="text/css">
 
 
 
@@ -94,7 +89,7 @@
     
     
     <link rel="stylesheet" href="/etc.clientlibs/copapwp/clientlibs/clientlib-dependencies.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.css" type="text/css">
-<link rel="stylesheet" href="/etc.clientlibs/copapwp/clientlibs/clientlib-site.lc-b86734a9d5dd6e8179c5f4811fb16e95-lc.min.css" type="text/css">
+<link rel="stylesheet" href="/etc.clientlibs/copapwp/clientlibs/clientlib-site.lc-777f5515f3a45c1d11ad836a56239886-lc.min.css" type="text/css">
 
 
     
@@ -113,10 +108,16 @@
     <link rel="preconnect" href="https://www.googletagmanager.com"/>
 
     
-    <script type="module" src="https://static.cloud.coveo.com/atomic/v2/atomic.esm.js"></script>
+    
+<script type="module" src="https://static.cloud.coveo.com/atomic/v2/atomic.esm.js" crossorigin="anonymous" integrity="sha384-0JV2kTtJRwOBrZ7gFaAVhDTDy5aYbPsvl6/dQFsY2AwFtluwRPhekoXBFv/85nCb">
+</script>
 <link rel="stylesheet" href="https://static.cloud.coveo.com/atomic/v2/themes/coveo.css"/>
+
 <script src="https://cdn.jsdelivr.net/npm/add-to-calendar-button@2" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js" data-sly-attribute.integrity="sha384-rneZSW/1QE+3/U5/u+/7eRNi/tRc+SzS+yXy36fltr1tDN9EHaVo1Bwz2Z8o8DA4" data-sly-attribute.crossorigin="anonymous">
+</script>
 
     <script type="module">
         import {
@@ -598,6 +599,63 @@
         })();
 
         document.addEventListener('DOMContentLoaded', coveoSearch.init(), false);
+
+        async function downloadImageFromUrl(imageUrl) {
+            const response = await fetch(imageUrl);
+            if (!response.ok) {
+                throw new Error("Image download failed: " + response.status);
+            }
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download =
+                new URL(imageUrl).pathname.split('/').pop() || 'download';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => {
+                URL.revokeObjectURL(blobUrl);
+            }, 1000);
+        }
+
+        document.addEventListener('click', async function (event) {
+        const downloadButton = event.composedPath().find(
+            element =>
+                    element.classList && element.classList.contains(
+            'cmp-coveo-search__result-card__ethics-download'
+            )
+        );
+
+        if (!downloadButton) {
+            return;
+        }
+        event.preventDefault();
+        const resultCard = downloadButton.closest('.cmp-coveo-search__result-card');
+
+        if (!resultCard) {
+            console.error('Result card not found');
+            return;
+        }
+        const formIdElement = resultCard.querySelector('atomic-result-text[field="copapwpformid"]');
+        const imageUrlElement = resultCard.querySelector('atomic-result-text[field="copapwpdocumentdownload1"]');
+
+        const formId = formIdElement?.textContent?.trim();
+        const imageUrl = imageUrlElement?.textContent?.trim();
+
+        if (imageUrl) {
+            try {
+                await downloadImageFromUrl(imageUrl);
+            } catch (error) {
+                console.error('Image download failed:', error);
+            }
+            return;
+        } else if (formId) {
+            downloadSubmitFiling(formId);
+        } else {
+            console.error('No image URL or form ID found');
+        }
+    });
     </script>
 
     <!-- Include the custom script authored in page properties -->
@@ -830,102 +888,109 @@
 
 
     <!-- NAVIGATION -->
-        <div class='cmp-bootstrap-container cmp-nav__container' data-cmp-data-layer="{&#34;navigationmenu&#34;:{&#34;name&#34;:&#34;&#34;,&#34;description&#34;:&#34;&#34;,&#34;id&#34;:&#34;navigationmenu&#34;,&#34;parentId&#34;:&#34;header&#34;}}">
-            <ul id="nav-68cea8ad21" class="cmp-nav__primary" data-cmp-is="accordion" data-placeholder-text="false">
-                
-                    <li id="accordion-60cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
+    <div class='cmp-bootstrap-container cmp-nav__container' data-cmp-data-layer="{&#34;navigationmenu&#34;:{&#34;name&#34;:&#34;&#34;,&#34;description&#34;:&#34;&#34;,&#34;id&#34;:&#34;navigationmenu&#34;,&#34;parentId&#34;:&#34;header&#34;}}">
+        <ul id="nav-68cea8ad21" class="cmp-nav__primary" data-cmp-is="accordion" data-placeholder-text="false">
+            
+                <li id="accordion-60cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
+                    
+                    <a href="/services" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item0&#34;:{&#34;name&#34;:&#34;Services&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item0&#34;,&#34;label&#34;:&#34;Services&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/services&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
+                        <span class="cmp-button__text">Services</span>
+                        <span class="cmp-button__icon"></span>
+                    </a>
+                    
+                </li>
+            
+                <li id="accordion-61cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
+                    
+                    <a href="/agencies" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item1&#34;:{&#34;name&#34;:&#34;Agency Directory&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item1&#34;,&#34;label&#34;:&#34;Agency Directory&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/agencies&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
+                        <span class="cmp-button__text">Agency Directory</span>
+                        <span class="cmp-button__icon"></span>
+                    </a>
+                    
+                </li>
+            
+                <li id="accordion-62cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown" data-cmp-hook-accordion="item">
+                    <button class="cmp-button__nav dropdown-toggle" type="button" data-bs-toggle='dropdown' aria-controls='628cea8ad21-item-de350cc0ae-panel' aria-expanded="false">
+                        <span class="cmp-button__text">Your Government</span>
+                        <span class="cmp-button__icon"></span>
+                    </button>
+                    
+                    <ul data-cmp-hook-accordion="panel" id="628cea8ad21-item-de350cc0ae-panel" class="cmp-nav__submenu dropdown-menu" data-bs-parent='#nav-68cea8ad21'>
                         
-                        <a href="/services" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item0&#34;:{&#34;name&#34;:&#34;Services&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item0&#34;,&#34;label&#34;:&#34;Services&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/services&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
-                            <span class="cmp-button__text">Services</span>
-                            <span class="cmp-button__icon"></span>
-                        </a>
-                        
-                    </li>
-                
-                    <li id="accordion-61cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
-                        
-                        <a href="/agencies" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item1&#34;:{&#34;name&#34;:&#34;Agency Directory&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item1&#34;,&#34;label&#34;:&#34;Agency Directory&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/agencies&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
-                            <span class="cmp-button__text">Agency Directory</span>
-                            <span class="cmp-button__icon"></span>
-                        </a>
-                        
-                    </li>
-                
-                    <li id="accordion-62cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown" data-cmp-hook-accordion="item">
-                        <button class="cmp-button__nav dropdown-toggle" type="button" data-bs-toggle='dropdown' aria-controls='628cea8ad21-item-de350cc0ae-panel' aria-expanded="false">
-                            <span class="cmp-button__text">Your Government</span>
-                            <span class="cmp-button__icon"></span>
-                        </button>
-                        
-                        <ul data-cmp-hook-accordion="panel" id="628cea8ad21-item-de350cc0ae-panel" class="cmp-nav__submenu dropdown-menu" data-bs-parent='#nav-68cea8ad21'>
+                            
                             
                                 
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="/governor" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-1&#34;:{&#34;name&#34;:&#34;The Governor&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-1&#34;,&#34;label&#34;:&#34;The Governor&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/governor.html&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">The Governor </a>
+                                    </li>
                                 
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="/governor" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-1&#34;:{&#34;name&#34;:&#34;The Governor&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-1&#34;,&#34;label&#34;:&#34;The Governor&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/governor.html&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">The Governor </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="/ltgovernor" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-2&#34;:{&#34;name&#34;:&#34;Lt. Governor&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-2&#34;,&#34;label&#34;:&#34;Lt. Governor&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/ltgovernor.html&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Lt. Governor </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.palegis.us/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-3&#34;:{&#34;name&#34;:&#34;Legislation&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-3&#34;,&#34;label&#34;:&#34;Legislation&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Legislation </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.pacourts.us/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-4&#34;:{&#34;name&#34;:&#34;Courts&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-4&#34;,&#34;label&#34;:&#34;Courts&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.pacourts.us/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Courts </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.palegis.us/house" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-5&#34;:{&#34;name&#34;:&#34;State House&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-5&#34;,&#34;label&#34;:&#34;State House&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/house&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">State House </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.palegis.us/senate" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-6&#34;:{&#34;name&#34;:&#34;State Senate&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-6&#34;,&#34;label&#34;:&#34;State Senate&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/senate&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">State Senate </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.attorneygeneral.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-7&#34;:{&#34;name&#34;:&#34;Attorney General&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-7&#34;,&#34;label&#34;:&#34;Attorney General&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.attorneygeneral.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Attorney General </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.paauditor.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-8&#34;:{&#34;name&#34;:&#34;Auditor General&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-8&#34;,&#34;label&#34;:&#34;Auditor General&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.paauditor.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Auditor General </a>
-                                        </li>
-                                    
-                                        <li class="cmp-nav__submenu-item">
-                                            <a href="https://www.patreasury.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-9&#34;:{&#34;name&#34;:&#34;Treasurer&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-9&#34;,&#34;label&#34;:&#34;Treasurer&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.patreasury.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Treasurer </a>
-                                        </li>
-                                    
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="/ltgovernor" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-2&#34;:{&#34;name&#34;:&#34;Lt. Governor&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-2&#34;,&#34;label&#34;:&#34;Lt. Governor&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;/content/copapwp-pagov/en/ltgovernor.html&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Lt. Governor </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.palegis.us/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-3&#34;:{&#34;name&#34;:&#34;Legislation&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-3&#34;,&#34;label&#34;:&#34;Legislation&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Legislation </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.pacourts.us/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-4&#34;:{&#34;name&#34;:&#34;Courts&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-4&#34;,&#34;label&#34;:&#34;Courts&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.pacourts.us/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Courts </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.palegis.us/house" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-5&#34;:{&#34;name&#34;:&#34;State House&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-5&#34;,&#34;label&#34;:&#34;State House&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/house&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">State House </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.palegis.us/senate" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-6&#34;:{&#34;name&#34;:&#34;State Senate&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-6&#34;,&#34;label&#34;:&#34;State Senate&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.palegis.us/senate&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">State Senate </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.attorneygeneral.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-7&#34;:{&#34;name&#34;:&#34;Attorney General&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-7&#34;,&#34;label&#34;:&#34;Attorney General&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.attorneygeneral.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Attorney General </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.paauditor.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-8&#34;:{&#34;name&#34;:&#34;Auditor General&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-8&#34;,&#34;label&#34;:&#34;Auditor General&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.paauditor.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Auditor General </a>
+                                    </li>
+                                
+                                    <li class="cmp-nav__submenu-item">
+                                        <a href="https://www.patreasury.gov/" target="_blank" data-cmp-clickable data-cmp-data-layer="{&#34;navigationmenu-item2-item-link-9&#34;:{&#34;name&#34;:&#34;Treasurer&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item2-item-link-9&#34;,&#34;label&#34;:&#34;Treasurer&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://www.patreasury.gov/&#34;,&#34;parentId&#34;:&#34;navigationmenu-item2&#34;}}">Treasurer </a>
+                                    </li>
                                 
                             
-                        </ul>
-                    </li>
-                
-                    <li id="accordion-63cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
                         
-                        <a href="https://visitpa.com/" target="_blank" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item3&#34;:{&#34;name&#34;:&#34;Visit PA&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item3&#34;,&#34;label&#34;:&#34;Visit PA&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://visitpa.com/&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
-                            <span class="cmp-button__text">Visit PA</span>
-                            <span class="cmp-button__icon"></span>
-                        </a>
-                        
-                    </li>
-                
-                    <li id="accordion-64cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
-                        
-                        <a href="https://pacast.com/" target="_blank" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item4&#34;:{&#34;name&#34;:&#34;News&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item4&#34;,&#34;label&#34;:&#34;News&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://pacast.com/&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
-                            <span class="cmp-button__text">News</span>
-                            <span class="cmp-button__icon"></span>
-                        </a>
-                        
-                    </li>
-                
-            </ul>
-        </div>
+                    </ul>
+                </li>
+            
+                <li id="accordion-63cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
+                    
+                    <a href="https://visitpa.com/" target="_blank" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item3&#34;:{&#34;name&#34;:&#34;Visit PA&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item3&#34;,&#34;label&#34;:&#34;Visit PA&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://visitpa.com/&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
+                        <span class="cmp-button__text">Visit PA</span>
+                        <span class="cmp-button__icon"></span>
+                    </a>
+                    
+                </li>
+            
+                <li id="accordion-64cea8ad21-item-de350cc0ae" class="cmp-nav__primary-item dropdown">
+                    
+                    <a href="https://pacast.com/" target="_blank" data-cmp-clickable class="cmp-button cmp-button__nav" data-cmp-data-layer="{&#34;navigationmenu-item4&#34;:{&#34;name&#34;:&#34;News&#34;,&#34;action&#34;:&#34;Navigation Click&#34;,&#34;id&#34;:&#34;navigationmenu-item4&#34;,&#34;label&#34;:&#34;News&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Main Navigation&#34;,&#34;targetURL&#34;:&#34;https://pacast.com/&#34;,&#34;parentId&#34;:&#34;navigationmenu&#34;}}">
+                        <span class="cmp-button__text">News</span>
+                        <span class="cmp-button__icon"></span>
+                    </a>
+                    
+                </li>
+            
+        </ul>
+    </div>
 
 		</nav>
 	</div>
+</div>
+<div class="scriptcomponent aem-GridColumn aem-GridColumn--default--12">
+   <script src="/content/dam/components/coveo/clientlib-coveo-proxy.js" defer></script>
+   
+
+    
+
 </div>
 <div class="modal aem-GridColumn aem-GridColumn--default--12">
 
@@ -951,13 +1016,6 @@
 		</div>
 	</dialog>
 </div>
-<div class="globalalert aem-GridColumn aem-GridColumn--default--12">
-
-    
-
-
-<div class="cmp-content-fragment__global-alert" data-content-fragment-path="/graphql/execute.json/copapwp/get-global-alert-by-path;alertPath=/content/dam/copapwp-pagov/en/global/content-fragments/2024-election-returns">
-</div></div>
 <div class="embed aem-GridColumn aem-GridColumn--default--12">
 
 <div data-cmp-data-layer="{&#34;embed-81ffc5a623&#34;:{&#34;@type&#34;:&#34;copapwp/components/core/embed/v1/embed&#34;,&#34;repo:modifyDate&#34;:&#34;2025-08-07T16:05:49Z&#34;}}" class="cmp-embed">
@@ -1202,7 +1260,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
     
     <span class="cmp-sidenav--link ">
-        <a id="sidenav-title-school-services" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-e621ec4352-item0&#34;:{&#34;name&#34;:&#34;School Guidance and Resources&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-e621ec4352-item0&#34;,&#34;label&#34;:&#34;School Guidance and Resources&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/programs-and-services/schools/school-services.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/programs-and-services/schools/school-services">School Guidance and Resources
+        <a id="sidenav-title-school-services" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-e621ec4352-item0&#34;:{&#34;name&#34;:&#34;School Services Office&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-e621ec4352-item0&#34;,&#34;label&#34;:&#34;School Services Office&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/programs-and-services/schools/school-services.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/programs-and-services/schools/school-services">School Services Office
         </a>
         
     </span>
@@ -2249,6 +2307,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
 
     
+      
+
+    <li>
+        
+    
+    <span class="cmp-sidenav--link ">
+        <a id="sidenav-title-data-requests" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-e809d42d11-item0&#34;:{&#34;name&#34;:&#34;Data Requests&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-e809d42d11-item0&#34;,&#34;label&#34;:&#34;Data Requests&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/data-and-reporting/data-requests.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/data-and-reporting/data-requests">Data Requests
+        </a>
+        
+            <button class='cmp-button__nav' type='button' data-bs-toggle='collapse' aria-labelledby="sidenav-title-data-requests" data-bs-target='#sidenavitem-leveldata-requests' aria-expanded="false">
+            <span class='cmp-button__icon'></span>
+            </button>
+        
+    </span>
+
+        
+  
+
+
+  <ul id="sidenavitem-leveldata-requests" class=" cmp-sidenav--grandchild collapse">
+    
+      
+
+    <li>
+        
+    
+    <span class="cmp-sidenav--link ">
+        <a id="sidenav-title-edart" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-42f0c8207a-item0&#34;:{&#34;name&#34;:&#34;EDaRT&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-42f0c8207a-item0&#34;,&#34;label&#34;:&#34;EDaRT&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/data-and-reporting/data-requests/edart.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/data-and-reporting/data-requests/edart">EDaRT
+        </a>
+        
+    </span>
+
+        
+    </li>
+
+    
+  </ul>
+
+    </li>
+
+    
   </ul>
 
     </li>
@@ -2563,6 +2662,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </li>
 
     
+      
+
+    <li>
+        
+    
+    <span class="cmp-sidenav--link ">
+        <a id="sidenav-title-military-families-and-veterans-resources" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-503f48a4de-item0&#34;:{&#34;name&#34;:&#34;Military Families and Veterans Resources&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-503f48a4de-item0&#34;,&#34;label&#34;:&#34;Military Families and Veterans Resources&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/resources/military-families-and-veterans-resources.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/resources/military-families-and-veterans-resources">Military Families and Veterans Resources
+        </a>
+        
+    </span>
+
+        
+    </li>
+
+    
   </ul>
 
     </li>
@@ -2697,6 +2811,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <span class="cmp-sidenav--link ">
         <a id="sidenav-title-right-to-know" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-d540116c96-item0&#34;:{&#34;name&#34;:&#34;Right To Know&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-d540116c96-item0&#34;,&#34;label&#34;:&#34;Right To Know&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/about/right-to-know.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/about/right-to-know">Right To Know
+        </a>
+        
+    </span>
+
+        
+    </li>
+
+    
+      
+
+    <li>
+        
+    
+    <span class="cmp-sidenav--link ">
+        <a id="sidenav-title-federal-correspondence" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-ff5e97acd2-item0&#34;:{&#34;name&#34;:&#34;Federal Correspondence&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-ff5e97acd2-item0&#34;,&#34;label&#34;:&#34;Federal Correspondence&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/about/federal-correspondence.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/about/federal-correspondence">Federal Correspondence
         </a>
         
     </span>
@@ -2948,6 +3077,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <span class="cmp-sidenav--link ">
         <a id="sidenav-title-implementingaiinschools" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-1c6a9e0f6f-item0&#34;:{&#34;name&#34;:&#34;Implementing AI in Schools&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-1c6a9e0f6f-item0&#34;,&#34;label&#34;:&#34;Implementing AI in Schools&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/ai-digital-media-literacy/implementingaiinschools.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/ai-digital-media-literacy/implementingaiinschools">Implementing AI in Schools
+        </a>
+        
+    </span>
+
+        
+    </li>
+
+    
+      
+
+    <li>
+        
+    
+    <span class="cmp-sidenav--link ">
+        <a id="sidenav-title-act-125-and-deep-fakes" aria-current="false" data-cmp-data-layer="{&#34;SideNavMenu-navigation-f5f285a5c4-item-63095c95c4-item0&#34;:{&#34;name&#34;:&#34;Act 125 and Deep Fakes&#34;,&#34;action&#34;:&#34;Side Navigation Click&#34;,&#34;id&#34;:&#34;SideNavMenu-navigation-f5f285a5c4-item-63095c95c4-item0&#34;,&#34;label&#34;:&#34;Act 125 and Deep Fakes&#34;,&#34;type&#34;:&#34;other&#34;,&#34;category&#34;:&#34;Side Navigation&#34;,&#34;targetURL&#34;:&#34;/agencies/education/ai-digital-media-literacy/act-125-and-deep-fakes.html&#34;,&#34;parentId&#34;:&#34;sidenavigationmenu&#34;}}" data-cmp-clickable class="cmp-navigation__item-link" href="/agencies/education/ai-digital-media-literacy/act-125-and-deep-fakes">Act 125 and Deep Fakes
         </a>
         
     </span>
@@ -3359,8 +3503,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="container-323b87cfec" class="cmp-container">
         
         <div class="text">
-<div data-cmp-data-layer="{&#34;text-e5f7467873&#34;:{&#34;@type&#34;:&#34;copapwp/components/core/text/v1/text&#34;,&#34;repo:modifyDate&#34;:&#34;2025-03-19T11:22:44Z&#34;,&#34;xdm:text&#34;:&#34;&lt;ul>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2024%20keystone%20technical%20report.pdf\&#34;>2024 Keystone Exam Technical Report&lt;/a> (PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2023%20keystone%20technical%20report.pdf\&#34;>2023 Keystone Exam Technical Report&lt;/a>​​ (PDF)&amp;nbsp;&lt;br>\r\n&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2022%20keystone%20technical%20report.pdf\&#34;>2022 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2021%20keystone%20technical%20report.pdf\&#34;>2021 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>2020 Keystone Exam Technical Report not provided due to COVID-19 pandemic&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2019%20keystone%20exams%20technical%20report.pdf\&#34;>2019 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2018%20keystone%20exams%20technical%20report.pdf\&#34;>2018 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2017%20keystone%20exams%20technical%20report.pdf\&#34;>2017 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2016%20keystone%20exams%20technical%20report.pdf\&#34;>2016 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2015%20keystone%20exams%20technical%20report.pdf\&#34;>2015 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;/ul>\r\n&#34;}}">
-<ul><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2024%20keystone%20technical%20report.pdf">2024 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2023%20keystone%20technical%20report.pdf">2023 Keystone Exam Technical Report</a>​​ (PDF) <br />
+<div data-cmp-data-layer="{&#34;text-e5f7467873&#34;:{&#34;@type&#34;:&#34;copapwp/components/core/text/v1/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-05-04T11:39:36Z&#34;,&#34;xdm:text&#34;:&#34;&lt;ul>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2025%20keystone%20technical%20report.pdf\&#34;>2025 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2024%20keystone%20technical%20report.pdf\&#34;>2024 Keystone Exam Technical Report&lt;/a> (PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2023%20keystone%20technical%20report.pdf\&#34;>2023 Keystone Exam Technical Report&lt;/a>​​ (PDF)&amp;nbsp;&lt;br>\r\n&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2022%20keystone%20technical%20report.pdf\&#34;>2022 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2021%20keystone%20technical%20report.pdf\&#34;>2021 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>2020 Keystone Exam Technical Report not provided due to COVID-19 pandemic&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2019%20keystone%20exams%20technical%20report.pdf\&#34;>2019 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2018%20keystone%20exams%20technical%20report.pdf\&#34;>2018 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2017%20keystone%20exams%20technical%20report.pdf\&#34;>2017 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2016%20keystone%20exams%20technical%20report.pdf\&#34;>2016 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;li>&lt;a href=\&#34;/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2015%20keystone%20exams%20technical%20report.pdf\&#34;>2015 Keystone Exam Technical Report&lt;/a>&amp;nbsp;(PDF)&lt;/li>\r\n&lt;/ul>\r\n&#34;}}">
+<ul><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2025%20keystone%20technical%20report.pdf">2025 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2024%20keystone%20technical%20report.pdf">2024 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2023%20keystone%20technical%20report.pdf">2023 Keystone Exam Technical Report</a>​​ (PDF) <br />
 </li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2022%20keystone%20technical%20report.pdf">2022 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2021%20keystone%20technical%20report.pdf">2021 Keystone Exam Technical Report</a> (PDF)</li><li>2020 Keystone Exam Technical Report not provided due to COVID-19 pandemic</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2019%20keystone%20exams%20technical%20report.pdf">2019 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2018%20keystone%20exams%20technical%20report.pdf">2018 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2017%20keystone%20exams%20technical%20report.pdf">2017 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2016%20keystone%20exams%20technical%20report.pdf">2016 Keystone Exam Technical Report</a> (PDF)</li><li><a href="/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/keystones/2015%20keystone%20exams%20technical%20report.pdf">2015 Keystone Exam Technical Report</a> (PDF)</li></ul>
 
 </div>
@@ -4237,7 +4381,7 @@ fetch('https://api.ipify.org?format=json')
     
     
     <script src="/etc.clientlibs/copapwp/clientlibs/clientlib-dependencies.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js"></script>
-<script src="/etc.clientlibs/copapwp/clientlibs/clientlib-site.lc-678097c8b38e39f0c4c5e8892b343ca9-lc.min.js"></script>
+<script src="/etc.clientlibs/copapwp/clientlibs/clientlib-site.lc-8021ad6c6dc27c77a44340c4e51bec5a-lc.min.js"></script>
 
 
     
@@ -4245,7 +4389,7 @@ fetch('https://api.ipify.org?format=json')
     
     <script async src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.lc-0a6aff292f5cc42142779cde92054524-lc.min.js"></script>
 <script async src="/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.lc-4a12cc641a266e93e1c9df14be0a0a8f-lc.min.js"></script>
-<script async src="/etc.clientlibs/copapwp/clientlibs/clientlib-base.lc-76ca6f8313bae03120868afe90b7e271-lc.min.js"></script>
+<script async src="/etc.clientlibs/copapwp/clientlibs/clientlib-base.lc-53919bf96a8c93d73851525c3d7a3c3a-lc.min.js"></script>
 <script async src="/etc.clientlibs/copapwp/clientlibs/clientlib-favicon.lc-662bba9fca36df012ccb43444091dafb-lc.min.js"></script>
 
 
@@ -4263,8 +4407,8 @@ fetch('https://api.ipify.org?format=json')
     <script async src="/etc.clientlibs/fd/af/runtime/clientlibs/toggles.lc-c44fcb35e33d5f46761f21aa3ddeca79-lc.min.js"></script>
 <script async src="/etc.clientlibs/fd/af/runtime/clientlibs/rum.lc-6bba82b7c7f2f7d12a7ba805e47fc796-lc.min.js"></script>
 <script async src="/etc.clientlibs/clientlibs/granite/dompurify.lc-46a64582d529fd6024b6aca7db08cb41-lc.min.js"></script>
-<script async src="/etc.clientlibs/core/fd/components/form/accordion/v1/accordion/clientlibs/commons.lc-a2cf1ee61945c018f439620f9ef61d88-lc.min.js"></script>
-<script async src="/etc.clientlibs/copapwp-adaptive-form-components/clientlibs/fd/af-clientlibs/core-forms-components-runtime-all.lc-c9a2caf30a504a8817f020612eea50cf-lc.min.js"></script>
+<script async src="/etc.clientlibs/core/fd/components/form/accordion/v1/accordion/clientlibs/commons.lc-36c4c664a1a91c14b422ab6c2da38f12-lc.min.js"></script>
+<script async src="/etc.clientlibs/copapwp-adaptive-form-components/clientlibs/fd/af-clientlibs/core-forms-components-runtime-all.lc-1874b1c2d6a89b82fa6bafa1e7ed6494-lc.min.js"></script>
 
 
 

@@ -67,7 +67,7 @@ Nate Silver --> ABC News
 + Sports, Politics, More
 + The Signal & The Noise (Book)
 
-[fivethirtyeight.com](fivethirtyeight.com) now redirects to ABC news, but [https://github.com/fivethirtyeight](https://github.com/fivethirtyeight) has a treasure trove of data.
+fivethirtyeight.com now redirects to ABC news, but [https://github.com/fivethirtyeight](https://github.com/fivethirtyeight) has a treasure trove of data.
 
 ---
 
@@ -142,7 +142,7 @@ Solutions:
 
 ```{r}
 collmaj538_file <- "https://raw.githubusercontent.com/fivethirtyeight/data/master/college-majors/all-ages.csv"
-download.file(collmaj538_file, "collmaj538.csv")
+download.file(collmaj538_file, "data/collmaj538.csv")
 ```
 
 *Try this code - best to do in R script (not qmd) when retrieving data from internet*
@@ -323,7 +323,7 @@ pssa_2019_file <- "pssa_2019.html"
 
 # Example 5: Villanova on Reddit
 
-```{r}
+```{r, echo = FALSE, eval = FALSE}
 library(httr)
 library(jsonlite)
 library(dplyr)
@@ -340,7 +340,30 @@ dat <- fromJSON(txt)
 VU_posts <- dat$data$children$data
 ```
 
+```{r, eval = FALSE}
+library(httr); library(jsonlite); library(dplyr)
 
+ua <- user_agent("r:vu-class-app:v1.0 (by /u/YOUR_REDDIT_USERNAME)")
+
+tok <- POST("https://www.reddit.com/api/v1/access_token",
+            authenticate(Sys.getenv("REDDIT_ID"), Sys.getenv("REDDIT_SECRET")),
+            body = list(grant_type = "client_credentials"),
+            encode = "form", ua)
+stop_for_status(tok)
+token <- content(tok)$access_token
+
+res <- GET("https://oauth.reddit.com/search",
+           query = list(q = "Villanova", limit = 100, sort = "new"),
+           add_headers(Authorization = paste("bearer", token)), ua)
+stop_for_status(res)
+
+dat <- fromJSON(content(res, as = "text", encoding = "UTF-8"))
+
+posts <- dat$data$children$data %>%
+  as_tibble() %>%
+  select(subreddit, title, author, score, num_comments, created_utc, permalink) %>%
+  mutate(created = as.POSIXct(created_utc, origin = "1970-01-01", tz = "UTC"))
+```
 ---
 
 ## SelectorGadget
@@ -406,7 +429,7 @@ knitr::include_graphics("img/selector-gadget/selector-gadget.gif")
 
 ---
 
-# Your Turn (Exercise 5 on lab)
+# Your Turn (Exercise 4 on lab)
 
 Scrape the 100m Olympic record progression tables and create the following plot  
 https://en.wikipedia.org/wiki/100_metres_at_the_Olympics

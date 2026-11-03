@@ -89,7 +89,7 @@ Nate Silver --&gt; ABC News
 + Sports, Politics, More
 + The Signal &amp; The Noise (Book)
 
-[fivethirtyeight.com](fivethirtyeight.com) now redirects to ABC news, but [https://github.com/fivethirtyeight](https://github.com/fivethirtyeight) has a treasure trove of data.
+fivethirtyeight.com now redirects to ABC news, but [https://github.com/fivethirtyeight](https://github.com/fivethirtyeight) has a treasure trove of data.
 
 ---
 
@@ -211,7 +211,7 @@ Solutions:
 
 ``` r
 collmaj538_file &lt;- "https://raw.githubusercontent.com/fivethirtyeight/data/master/college-majors/all-ages.csv"
-download.file(collmaj538_file, "collmaj538.csv")
+download.file(collmaj538_file, "data/collmaj538.csv")
 ```
 
 *Try this code - best to do in R script (not qmd) when retrieving data from internet*
@@ -380,24 +380,32 @@ https://www.education.pa.gov/DataAndReporting/Assessments/Pages/PSSA-Results.asp
 # Example 5: Villanova on Reddit
 
 
+
+
 ``` r
-library(httr)
-library(jsonlite)
-library(dplyr)
-library(tibble)
+library(httr); library(jsonlite); library(dplyr)
 
-# Reddit API search for "Villanova"
-url &lt;- "https://www.reddit.com/search.json?q=Villanova&amp;limit=100"
+ua &lt;- user_agent("r:vu-class-app:v1.0 (by /u/YOUR_REDDIT_USERNAME)")
 
-res &lt;- GET(url, user_agent("vu-class-app"))
-txt &lt;- content(res, as = "text", encoding = "UTF-8")
-dat &lt;- fromJSON(txt)
+tok &lt;- POST("https://www.reddit.com/api/v1/access_token",
+            authenticate(Sys.getenv("REDDIT_ID"), Sys.getenv("REDDIT_SECRET")),
+            body = list(grant_type = "client_credentials"),
+            encode = "form", ua)
+stop_for_status(tok)
+token &lt;- content(tok)$access_token
 
-# Extract post data
-VU_posts &lt;- dat$data$children$data
+res &lt;- GET("https://oauth.reddit.com/search",
+           query = list(q = "Villanova", limit = 100, sort = "new"),
+           add_headers(Authorization = paste("bearer", token)), ua)
+stop_for_status(res)
+
+dat &lt;- fromJSON(content(res, as = "text", encoding = "UTF-8"))
+
+posts &lt;- dat$data$children$data %&gt;%
+  as_tibble() %&gt;%
+  select(subreddit, title, author, score, num_comments, created_utc, permalink) %&gt;%
+  mutate(created = as.POSIXct(created_utc, origin = "1970-01-01", tz = "UTC"))
 ```
-
-
 ---
 
 ## SelectorGadget
@@ -447,7 +455,7 @@ Through this process of selection and rejection, SelectorGadget helps you come u
 
 ---
 
-# Your Turn (Exercise 5 on lab)
+# Your Turn (Exercise 4 on lab)
 
 Scrape the 100m Olympic record progression tables and create the following plot  
 https://en.wikipedia.org/wiki/100_metres_at_the_Olympics
