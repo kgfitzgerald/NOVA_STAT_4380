@@ -1,0 +1,383 @@
+---
+title: "Data Ethics - Day 2"
+subtitle: "STAT 4380 (in-class)"
+author: "Katie Fitzgerald"
+output:
+  xaringan::moon_reader:
+    css: ["xaringan-themer.css", "slides.css"]
+    lib_dir: libs
+    nature:
+      ratio: "16:9"
+      highlightLines: true
+      highlightStyle: solarized-light
+      countIncrementalSlides: false
+---
+
+layout: true
+  
+<div class="my-footer">
+<span>
+<a href="https://nova-stat-4380.netlify.app" target="_blank">nova-stat-4380.netlify.app</a>
+</span>
+</div> 
+
+---
+
+# Two current events - from today! 
+
++ 2026 word of the year (Cambridge Dictionary) - any guesses?
+
++ Anthropic went public - largest IPO in history at $81.3 billion
+
+    + ["One of Anthropic's Biggest IPO Winners Feels a Bit Uneasy About the Whole Thing"](https://www.nytimes.com/2026/11/19/business/anthropic-ipo-dustin-moskovitz.html?unlocked_article_code=1.RlE.TmXD.v5V15DhUxo4F&smid=url-share)
+
+---
+
+class: middle
+
+## Robert Prevost
+### B.S. Mathematics, Villanova, 1977
+### Pope Leo XIV (2025)
+
+*Magnifica Humanitas: On Safeguarding the Human Person in the Time of Artificial Intelligence* (15 May 2026)
+
+> In the era of artificial intelligence, when human dignity is threatened by new forms of dehumanization, ours is the pressing duty to remain profoundly human.
+
+.right[— ¶15]
+
+---
+
+![](img/pollev-ai-pope.png)
+
+---
+
+class: middle
+
+## What you noticed in the reading
+
++ "You need to think through the lens of the people living with the results ... who will use and are impacted by data."
++ "Making the common good a prominent part of the digital landscape and data collection is such a refreshing perspective."
++ "People are not simply cogs in a system driven towards efficiency, or data points to be studied."
++ "Capitalism wants the end goal to be directed toward efficiency, whereas the Pope argues here that we should focus the end goal on people."
++ "Just because something can be measured, predicted, or optimized does not mean it should be if it compromises people's security, well-being, or individual rights."
+
+---
+
+class: middle
+
+## ...and what you're still wrestling with
+
++ "It lays out so plainly what is required of us. And yet, I don't think any of these things truly exists ... It makes me wonder if regulation is enough."
++ "Is this message simply to raise awareness or a call to action?"
+---
+
+class: middle
+
+## A question for today
+
+What is our call to action?
+
+Alternatively, what type of data scientists do we want to become? 
+
+How might we use our skills to contribute to the common good? 
+
+---
+
+class: middle
+
+## A question for today
+
+Data science is very often used to **optimize**: maximize profit, efficiency, accuracy, engagement.
+
+**Is that bad? When should something else come first?**
+
+--
+
+> When efficiency becomes the ultimate measure of value, human beings are tempted to see themselves as a project to be optimized rather than as persons called to relationship and communion.
+
+.right[— ¶112]
+
+---
+
+## How do we talk about ethics? How do we make ethical decisions?
+
+It's helpful to move beyond vague notions of "this seems bad" or "this seems okay" and be able to **articulate why**.
+
++ **Utilitarian ethics:** judge by *consequences*. Which choice produces the most good and least harm overall?
++ **Deontological ethics:** judge by *duties and rights*. Some things are wrong no matter the outcome.
++ **Virtue ethics:** judge by *character*. What would a virtuous (e.g., honest, fair, responsible) person do in this role?
+
+Sometimes these lead to different decisions! 
+
+---
+
+## Barometer
+
++ **Agree** wall ⟷ **Disagree** wall. The middle is a fine place to stand.
++ Argue with the idea, not the person.
++ You can move at any time.
+
+For each statement: *Which framework is your side using?*
+
+---
+
+class: middle, center
+
+# "It's okay to listen to Christmas music before Thanksgiving"
+
+---
+
+class: middle, center
+
+# "Thanksgiving would be just as good without the turkey"
+
+---
+
+class: middle, center
+
+# "The people in my life (peers, family) are aware of the impact data has on their lives"
+
+---
+
+class: middle, center
+
+# "A model that makes decisions about people should be explainable, even if that makes it less accurate."
+
+---
+
+class: middle
+
+> In many cases, however, the internal processes leading to a result remain opaque, making it harder to assign responsibility and correct errors.
+
+.right[— ¶105]
+
+---
+
+class: middle, center
+
+class: middle, center
+
+# "In my first job, my main responsibility will be to meet my company's objectives within the law"
+
+---
+
+class: middle
+
+> Developers, therefore, bear a particular ethical and spiritual responsibility, for every design choice reflects a vision of humanity.
+
+.right[— ¶111]
+
+> At the root of these problems lies a technocratic and post-humanist mentality that tends to regard the human person as an object to be manipulated or a resource to be optimized, removing all safeguards against the unchecked pursuit of profit. What prevails is efficiency, rather than respect for freedom and human dignity.
+
+.right[— ¶172]
+
+---
+
+class: middle, center
+
+# "A model that accurately reflects the data is a fair model"
+
+---
+
+class: middle
+
+> Yet there is also a subtler danger, for when AI systems present themselves as neutral and objective, they end up reflecting and reinforcing the stereotypes or ideological bias of their designers and developers.
+
+.right[— ¶102]
+
+---
+
+class: middle, center
+
+# "Requiring a data science oath, like the Hippocratic oath, would improve the actions of data scientists"
+
+---
+
+class: middle
+
+> It is not enough to invoke ethics in the abstract; robust legal frameworks, independent oversight, informed users and a political system that does not abdicate its responsibility are required. Otherwise, change will be governed only by technocratic thinking and presented as necessary and inevitable, ultimately imposing rules shaped by those who control data, infrastructure and computing power.
+
+.right[— ¶106]
+
+---
+
+## Case studies
+
+1.	What is the goal of this data system or algorithm? Who determines this goal?
+2.	Who benefits from this system? Who might be harmed?
+3.	Whose data or perspectives are included in this system? Whose data or perspectives might be missing?
+4.	What are the possible consequences of this system? Consider both positive and negative effects. Short-term & long-term effects.
+5.	What values are in tension in this situation? Examples might include: privacy, fairness, safety, efficiency, transparency, profit, public good, innovation. **Where does profit or efficiency pull against people's dignity or rights? Who should decide?**
+6.	If you were a data scientist working on this system, what would you change to reduce potential harm?
+
+*Additional information arrives partway through.*
+
+---
+
+## Be ready to share (about 90 seconds per group)
+
++ One major benefit of the system
++ One major ethical concern
++ Your recommendation: should this system exist? Under what conditions?
+
+--
+
+**Whole class:** Which system worries you most? Did the additional information or the passage change your group's thinking, or not?
+
+---
+
+class: middle
+
+> From this perspective, the Social Doctrine of the Church calls for a shared responsibility. It asks that these processes be guided with foresight: by institutions capable of regulating without stifling, and protecting without taking over; by businesses that recognize work and dignity as measures of success; by intermediary organizations and educational communities that rebuild trust and relationships; and by citizens who cultivate responsibility, moderation, discernment and a sense of truth.
+
+.right[— ¶181]
+
+---
+
+## Who's responsible?
+
+Add **one safeguard** for your group's system to the board, in any column.
+
+| Institutions & government | Businesses | Educational & professional communities | Individuals |
+|---|---|---|---|
+| | | | |
+
+--
+
+**Which column is emptiest? Why?**
+
+---
+
+## Compare: the encyclical's recommendations
+
+*Summarized from ¶71–72, ¶80.* What did we come up with that isn't here? What's here that we missed?
+
++ Directed toward the common good, not solely profit
++ Independent checks and public oversight
++ Transparency regarding algorithms
++ Equitable access to data and avenues for recourse
++ Fair rules and effective safeguards
++ Equal access to opportunities; protects the youngest and weakest; combats hate and misinformation
+
+---
+
+# The EU’s GDPR: Key Tenets
+
+Applies to anyone handling EU residents’ personal data, wherever the company is based.
+
++ **Lawful basis**: need a legal reason to use someone’s data (e.g., consent or contract)
++ **Transparency**: tell people what you collect and why.
++ **Purpose limitation**: use data only for the purpose it was collected for.
++ **Data minimization**: collect only what you need.
++ **Storage limitation**: don’t keep it longer than necessary.
++ **Accuracy and security**: keep data correct and protected.
++ **Accountability**: organizations must be able to show they comply.
+
+**Individuals’ rights**: to access, correct or delete their data; to take it elsewhere; to object to its use; and not to be subject to decisions made solely by an algorithm without human involvement.
+
+**Enforcement**: fines of up to €20 million or 4% of global annual revenue, whichever is higher.
+
+---
+
+> Here lies one of the most urgent moral challenges of our time: to ensure that shared knowledge becomes a true common good rather than an instrument of dominance. This requires restoring to individuals not only the data that describes them, but also the ability to decide how it is used, by whom and for whose benefit. Otherwise, the digital age will not be post-colonial, but colonial in another form.
+
+.right[— ¶178]
+
+---
+
+# Why don't we have this in the U.S. (yet)?
+
+*One of you asked: "Why does Europe have more protections for its constituents than we do?"*
+
++ Fundamental right vs. consumer protection (handled when harm occurs)
++ Patchwork of sector laws (HIPAA, FERPA)
++ Federal versus state fights
++ Industry and innovation concerns - tech & advertising run on data-driven business models and lobby heavily. Would compliance costs favor big businesses that can afford them? 
++ Free speech - does restricting how information is collected and shared run up against the First Amendment? 
+
+---
+
+class: middle
+
+> At this point, however, a subtle temptation may emerge, namely the thought that the problems are too big and we are too small, and that our choices, therefore, cannot make a difference. This is a polite form of resignation, often disguised as realism.
+
+> Yet, no one is without responsibility.
+
+.right[— ¶212]
+
+---
+
+class: middle
+
+## Your vocation
+
+> the various kinds of job insecurity, fragmented career paths and automation must not be evaluated solely in terms of efficiency, but in relation to the dignity of the worker, the right to sufficient remuneration and the genuine possibility of participating in society.
+
+.right[— ¶37]
+
+--
+
+*Right now, it's to your advantage when companies put people ahead of efficiency. Remember that when you're the one making the decision.*
+
+---
+
+class: middle
+
+> I tell my students, when you get these jobs that you have so brilliantly trained for, just remember that your real job is that if you are free, you need to free somebody else. If you have some power, then your job is to empower somebody else.
+
+.right[— Toni Morrison]
+
+---
+
+# My hope for you...
+
+... is that you would become *better stewards of information*; that is, people: 
+
+1.	who recognize the human beings behind the data,
+2.	who are thoughtful producers and consumers of data and evidence, 
+3.	who exhibit integrity and transparency in communication of findings, 
+4.	who think critically about data ethics, and
+5.	who harness data to make informed decisions, serve communities, and advance the common good. 
+
+
+
+---
+
+class: middle
+
+## Where are thoughtful data scientists needed?
+
+--
+
+> It is necessary to think creatively in order to manage data as a common or shared good, in a spirit of participation, as Saint John Paul II already suggested regarding collective goods.
+
+.right[— ¶108]
+
+**Who better to do this than Villanova data scientists?!**
+
+
+---
+
+class: middle
+
+## Ethical data science doesn't happen by default - it's done intentionally by people who take responsibility for building better systems 
+
+
+**Exit ticket:** One way I want my data work to serve the common good, and one thing I will refuse to do.
+
+---
+
+class: center, middle, inverse
+
+# Backup slides
+
+
+---
+
+## Key terms in the encyclical
+
++ **Common good:** “the sum total of social conditions which allow people, either as groups or as individuals, to reach their fulfillment more fully and more easily.” (¶60, quoting Vatican II). It is not “the sum total of individual benefits” (¶60).
++ **Universal destination of goods:** “the earth’s goods — soil, water, air and natural resources — are given by God to the entire human family to sustain the lives of all” (¶65); extended to “patents, algorithms, digital platforms, technological infrastructure and data” (¶67)
++ **Subsidiarity:** “the principle according to which the role of individuals, families, local communities and intermediary organizations should not be supplanted by higher-level authorities” (¶68)
++ **Solidarity:** “the concrete recognition that the future of each individual is connected to the future of all” (¶73)
++ **Social justice:** “injustices do not arise solely from the wrong choices of individuals, but also from structures, mechanisms and economic and cultural systems that produce inequality almost automatically” (¶79)
