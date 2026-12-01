@@ -1,0 +1,124 @@
+---
+title: "Slides Peer Review"
+subtitle: "STAT 4380 (in-class)"
+author: "Katie Fitzgerald"
+output:
+  xaringan::moon_reader:
+    css: ["xaringan-themer.css", "slides.css"]
+    lib_dir: libs
+    nature:
+      ratio: "16:9"
+      highlightLines: true
+      highlightStyle: solarized-light
+      countIncrementalSlides: false
+---
+
+layout: true
+
+<div class="my-footer">
+<span>
+<a href="https://nova-stat-4380.netlify.app" target="_blank">nova-stat-4380.netlify.app</a>
+</span>
+</div>
+
+---
+
+# Today's Agenda
+
++ **45 minutes** Peer review of slides
++ **~25 minutes** Group debrief: with your own team, sort the feedback you heard, start your action plan and your first revisions
+
+
+---
+
+## Who reviews whom
+
+| Groups | Topics |
+|---|---|
+| **9 & 5** | Walkability · Screen time |
+| **6 & 7** | Seattle waste · PA car crashes |
+| **3 & 8** | LA crime · Police shootings |
+| **2, 4 & 1** (trio) | Data centers (industry) · Data centers & water · Development |
+
+**Trio:** 
+
++ Group 2 reads 4
++ Group 4 reads 1
++ Group 1 reads 2
+
+---
+
+## Peer review (~45 min)
+
+.tip[Slides and review sheet can be accessed in [shared OneDrive folder](https://villanova-my.sharepoint.com/:f:/g/personal/kfitzg24_villanova_edu/IgBcBk4ZQLcLTKQxzOX2oaQDAWgBUYYImUI7bYJOnj8QyDg?e=D0W7on).]
+
+
++ **Setup** Make a copy of the Slides_Peer_Feedback_Form.xlsx and *place it in the folder of the group you are assigned to review*
++ **Share overview** Each group gives 1-minute overview: the topic and where the data come from. Stay BRIEF; don't walk-through all the slides, and don't give your research questions or takeaways yet.
++ **Read and write** (15 min) Everyone reads their assigned deck and fills in the reviewer spreadsheet. Read as if you are a smart student who has not taken a statistics or data science class. 
++ **Discuss** (pairs: 14 min per deck, trio: 9 min per deck) Reviewers share the takeaway they got, then go through the sheet. Ask clarifying questions as needed. Then switch to the next deck.
+
+---
+
+## Reviewer sheet: five questions while you read
+
+1. Is there a clear main takeaway or central message? Write it in your own words.
+2. Does each slide meaningfully advance the story? Which slide would you cut?
+3. Do visualizations communicate specific insights, rather than just displaying the data? Are the titles informative, stating a finding rather than just labeling?
+4. Are slides clean and not text-heavy? Is everything readable from a distance?
+5. Could a non-expert understand the main takeaway? Is there enough context for the audience to understand why the results matter?
+
+.footnote[Slide count: about a title slide plus 5–6 content slides. Could each be said in about a minute?]
+
+---
+
+## Feedback people can use
+
++ **Start with what you took away.** Say the takeaway you got before anyone explains it.
++ **Point to specific slides.** "Slide 4's title says one thing, but the plot shows another."
++ **Say what you'd try.** Offer a change, not only a problem.
++ **Ask only what helps.** Clarifying questions are welcome when they help you give feedback.
+
+---
+
+## Group debrief (7 min, your own team)
+
+1. Read every note you got
+2. Sort each item: **do**, **maybe**, or **won't**. It's fine to disagree with feedback. Write down why.
+3. Mark the changes that would help most
+
+---
+
+## Work session: start your action plan
+
+.your-turn[
+**Part 1: Revision list.** Turn your top changes into tasks: what, who, and by when.
+]
+
+.your-turn[
+**Part 2: Roles.** Who presents what (play to your strengths; not everyone has to present - but workload should be balanced throughout the project).
+]
+
+.your-turn[
+**Part 3: Rehearsal.** Pick a time for a timed run-through before the final presentations.
+]
+
+Get a first version down today. You can update this after Thursday's written feedback. 
+
+---
+
+class: middle
+
+## Share the work equitably
+
++ Not everyone has to present. Play to your strengths.
++ You share one grade for the presentation and Q&A, so **both of you should be able to field questions**.
++ If you present less, take a bigger role on the written report.
+
+---
+
+## Before you leave
+
++ Save your action plan where both partners can find it
++ Thursday: you'll review report drafts in writing. Add what you hear to your plan.
++ Final talk: 5 minutes plus 2 minutes of Q&A. You will be stopped at 5.
